@@ -1,0 +1,109 @@
+@font-face {
+  font-family: 'EMprint';
+  src: url('./assets/EMprint W05 Regular_web.woff2') format('woff2'),
+       url('./assets/EMprint W05 Regular_web.woff') format('woff'),
+       url('./assets/EMprint W05 Regular_web.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EMprint';
+  src: url('./assets/EMprint W05 Bold_web.woff2') format('woff2'),
+       url('./assets/EMprint W05 Bold_web.woff') format('woff'),
+       url('./assets/EMprint W05 Bold_web.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EMprint';
+  src: url('./assets/EMprint W05 Semibold_web.woff2') format('woff2'),
+       url('./assets/EMprint W05 Semibold_web.woff') format('woff'),
+       url('./assets/EMprint W05 Semibold_web.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'EMprint';
+  src: url('./assets/EMprint W05 Light_web.woff2') format('woff2'),
+       url('./assets/EMprint W05 Light_web.woff') format('woff'),
+       url('./assets/EMprint W05 Light_web.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "EMprint", sans-serif;
+  --font-display: "EMprint", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Colors from Black, Gold (#D8A146), and White theme */
+  --color-primary: #D8A146;
+  --color-primary-container: #e5b460;
+  --color-secondary: #ffffff;
+  --color-secondary-container: #f3f4f6;
+  --color-tertiary: #1f2937;
+  --color-tertiary-container: #374151;
+  --color-background: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-dim: #111111;
+  --color-surface-bright: #1c1c1c;
+  --color-surface-container-lowest: #020202;
+  --color-surface-container-low: #070707;
+  --color-surface-container: #0f0f0f;
+  --color-surface-container-high: #171717;
+  --color-surface-container-highest: #222222;
+  --color-on-primary: #000000;
+  --color-on-secondary: #000000;
+  --color-on-tertiary: #ffffff;
+  --color-on-background: #ffffff;
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #e5e7eb;
+  --color-outline: #374151;
+  --color-outline-variant: #4b5563;
+  --color-primary-fixed: #ffdf9f;
+  --color-primary-fixed-dim: #f2bf49;
+  --color-on-primary-fixed: #261a00;
+  --color-on-primary-fixed-variant: #5b4300;
+  --color-secondary-fixed: #ffffff;
+  --color-secondary-fixed-dim: #e5e7eb;
+  --color-on-secondary-fixed: #000000;
+  --color-on-secondary-fixed-variant: #111827;
+  --color-inverse-surface: #ffffff;
+  --color-inverse-on-surface: #000000;
+  --color-inverse-primary: #D8A146;
+  --color-error: #ef4444;
+  --color-on-error: #ffffff;
+  --color-error-container: #fee2e2;
+  --color-on-error-container: #991b1b;
+
+  /* Custom shadows and borders */
+  --shadow-industrial: 2px 2px 4px 0px rgba(0, 0, 0, 0.15);
+}
+
+/* Custom styles from Stitch Project 1 */
+.industrial-shadow {
+  box-shadow: var(--shadow-industrial);
+}
+.accent-border {
+  border-top: 4px solid var(--color-primary);
+}
+.accent-border-red {
+  border-top: 4px solid var(--color-secondary);
+}
+.zebra-list li:nth-child(even) {
+  background-color: #f9fafb;
+}
+.zebra-list li:nth-child(odd) {
+  background-color: #ffffff;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-sans);
+}
