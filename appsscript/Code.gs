@@ -4,7 +4,7 @@
   
   Configurado para:
   - Fecha del Evento: Jueves 6 de Agosto del 2026
-  - Lugar: La Cerve, Av. Carlos Pacheco Villa 3331 Col. Barrio de Londres
+  - Lugar: Holz Art & Grill - PATIO HOLZ, Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.
   - Google Maps: https://maps.app.goo.gl/34r13USyhz8F6RMk7
 */
 
@@ -179,12 +179,12 @@ function getConfirmationHtml(name) {
           <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>⏰ Recepción y Registro:</strong> 18:30 hrs.</p>
           <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>⚙️ Capacitación Técnica:</strong> Menos Fallas, Mayor Confiabilidad en tu Flota</p>
           <p style="margin: 6px 0; font-size: 14px; color: #D8A146; font-weight: bold;"><strong>🥩 After Event Especial:</strong> Clase Parrillera con "Parrillando con la Raza"</p>
-          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>🏫 Lugar:</strong> La Cerve (Av. Carlos Pacheco Villa 3331 Col. Barrio de Londres, Chihuahua)</p>
+          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>🏫 Lugar:</strong> Holz Art & Grill - PATIO HOLZ (Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.)</p>
         </div>
         
         <!-- Botón de Acción -->
         <div style="text-align: center; margin: 25px 0;">
-          <a href="https://maps.app.goo.gl/34r13USyhz8F6RMk7" target="_blank" style="background-color: #D8A146; color: #000000; padding: 14px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
+          <a href="https://share.google/jI41OWRb3ngeoxaU5" target="_blank" style="background-color: #D8A146; color: #000000; padding: 14px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
             🥩 CÓMO LLEGAR AL EVENTO (GOOGLE MAPS)
           </a>
         </div>
@@ -230,12 +230,12 @@ function getReminderHtmlTemplate(name, intro, bodyText) {
           <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>⏰ Recepción y Registro:</strong> 18:30 hrs.</p>
           <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>⚙️ Capacitación Técnica:</strong> Menos Fallas, Mayor Confiabilidad en tu Flota</p>
           <p style="margin: 6px 0; font-size: 14px; color: #D8A146; font-weight: bold;"><strong>🥩 After Event Especial:</strong> Clase Parrillera con \"Parrillando con la Raza\"</p>
-          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>🏫 Lugar:</strong> La Cerve (Av. Carlos Pacheco Villa 3331 Col. Barrio de Londres, Chihuahua)</p>
+          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>🏫 Lugar:</strong> Holz Art & Grill - PATIO HOLZ (Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.)</p>
         </div>
         
         <!-- Botón de Acción -->
         <div style="text-align: center; margin: 25px 0;">
-          <a href="https://maps.app.goo.gl/34r13USyhz8F6RMk7" target="_blank" style="background-color: #D8A146; color: #000000; padding: 14px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
+          <a href="https://share.google/jI41OWRb3ngeoxaU5" target="_blank" style="background-color: #D8A146; color: #000000; padding: 14px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
             🥩 CÓMO LLEGAR AL EVENTO (GOOGLE MAPS)
           </a>
         </div>

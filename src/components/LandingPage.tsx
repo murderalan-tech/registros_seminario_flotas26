@@ -122,8 +122,8 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
                 <MapPin className="w-10 h-10" />
                 <h3 className="font-display text-xl font-bold">Lugar</h3>
               </div>
-              <p className="text-lg text-on-surface font-bold">La Cerve</p>
-              <p className="text-on-surface-variant mt-1 text-sm">Av. Carlos Pacheco Villa 3331, Col. Barrio de Londres</p>
+              <p className="text-lg text-on-surface font-bold">Holz Art & Grill - PATIO HOLZ</p>
+              <p className="text-on-surface-variant mt-1 text-sm">Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.</p>
             </div>
             {/* Info Card 3 */}
             <div className="bg-surface border border-outline-variant p-8 accent-border-red industrial-shadow rounded-lg text-left">
@@ -350,10 +350,10 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
             <div className="space-y-6">
               <h2 className="text-3xl font-display font-bold text-primary">Sede del Evento</h2>
               <div className="p-8 border border-gray-200 bg-gray-50 industrial-shadow accent-border rounded-lg">
-                <p className="font-display text-2xl font-bold mb-2 text-primary">La Cerve</p>
+                <p className="font-display text-2xl font-bold mb-2 text-primary">Holz Art & Grill - PATIO HOLZ</p>
                 <p className="text-base flex items-start gap-2 text-gray-600 font-medium">
                   <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  Av. Carlos Pacheco Villa 3331, Col. Barrio de Londres, Chihuahua, Chih.
+                  Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.
                 </p>
                 <div className="mt-8 pt-8 border-t border-gray-200 flex justify-between items-center">
                   <div>
@@ -362,7 +362,7 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
                   </div>
                   <a 
                     className="text-primary font-bold hover:underline flex items-center gap-1.5 text-sm" 
-                    href="https://maps.app.goo.gl/34r13USyhz8F6RMk7"
+                    href="https://share.google/jI41OWRb3ngeoxaU5"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
