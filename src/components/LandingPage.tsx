@@ -373,10 +373,13 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
               </div>
             </div>
             <div className="h-[450px] w-full rounded-xl overflow-hidden industrial-shadow border border-gray-200">
-              <img 
-                className="w-full h-full object-cover" 
-                alt="Mapa Sede" 
-                src={map} 
+              <iframe
+                title="Mapa Sede Holz Art & Grill"
+                className="w-full h-full border-0"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Holz+Art+%26+Grill+-+PATIO+HOLZ%2C+Av.+Glandorf+4101%2C+San+Felipe+I+Etapa%2C+31203+Chihuahua%2C+Chih.&t=&z=16&ie=UTF8&iwloc=&output=embed"
               />
             </div>
           </div>
