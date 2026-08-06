@@ -210,103 +210,13 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
               <div className="bg-gray-50 border-2 border-primary p-8 industrial-shadow rounded-lg sticky top-28 text-gray-900">
                 <h3 className="text-2xl font-display font-bold text-primary mb-6">Asegura tu lugar</h3>
                 
-                {success ? (
-                  <div className="py-8 text-center space-y-4">
-                    <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                      <Sparkles className="w-8 h-8" />
-                    </div>
-                    <h4 className="text-xl font-bold text-emerald-800">¡Registro Exitoso!</h4>
-                    <p className="text-sm text-gray-600">Tu lugar ha sido reservado. Te enviaremos un correo de confirmación con los detalles del evento.</p>
-                    <button 
-                      onClick={() => setSuccess(false)}
-                      className="mt-4 text-sm font-semibold text-primary hover:underline"
-                    >
-                      Registrar a otra persona
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-wider text-gray-500 mb-2 font-semibold">NOMBRE COMPLETO</label>
-                      <input 
-                        required
-                        type="text"
-                        value={formData.fullName}
-                        onChange={e => setFormData({ ...formData, fullName: e.target.value })}
-                        className="w-full bg-white border-b-2 border-gray-300 focus:border-primary focus:ring-0 px-4 py-3 transition-colors outline-none font-medium text-sm text-gray-900" 
-                        placeholder="Ej. Juan Pérez" 
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-wider text-gray-500 mb-2 font-semibold">EMPRESA</label>
-                      <input 
-                        required
-                        type="text"
-                        value={formData.company}
-                        onChange={e => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full bg-white border-b-2 border-gray-300 focus:border-primary focus:ring-0 px-4 py-3 transition-colors outline-none font-medium text-sm text-gray-900" 
-                        placeholder="Tu organización" 
-                      />
-                    </div>
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-wider text-gray-500 mb-2 font-semibold">PUESTO</label>
-                      <input 
-                        required
-                        type="text"
-                        value={formData.jobTitle}
-                        onChange={e => setFormData({ ...formData, jobTitle: e.target.value })}
-                        className="w-full bg-white border-b-2 border-gray-300 focus:border-primary focus:ring-0 px-4 py-3 transition-colors outline-none font-medium text-sm text-gray-900" 
-                        placeholder="Ej. Gerente de Mantenimiento" 
-                      />
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-wider text-gray-500 mb-2 font-semibold">CORREO</label>
-                        <input 
-                          required
-                          type="email"
-                          value={formData.email}
-                          onChange={e => setFormData({ ...formData, email: e.target.value })}
-                          className="w-full bg-white border-b-2 border-gray-300 focus:border-primary focus:ring-0 px-4 py-3 transition-colors outline-none font-medium text-sm text-gray-900" 
-                          placeholder="email@empresa.com" 
-                        />
-                      </div>
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-wider text-gray-500 mb-2 font-semibold">TELÉFONO</label>
-                        <input 
-                          required
-                          type="tel"
-                          value={formData.phone}
-                          onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full bg-white border-b-2 border-gray-300 focus:border-primary focus:ring-0 px-4 py-3 transition-colors outline-none font-medium text-sm text-gray-900" 
-                          placeholder="10 dígitos" 
-                        />
-                      </div>
-                    </div>
-
-                    {error && (
-                      <div className="p-3 bg-red-50 text-red-700 text-xs font-semibold rounded border border-red-200">
-                        {error}
-                      </div>
-                    )}
-
-                    <button 
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full bg-primary py-4 text-black font-extrabold text-lg rounded-lg active:scale-[0.98] transition-all shadow-md hover:bg-primary-container flex items-center justify-center gap-2"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-5 h-5 animate-spin" />
-                          <span>Procesando...</span>
-                        </>
-                      ) : (
-                        <span>CONFIRMAR ASISTENCIA</span>
-                      )}
-                    </button>
-                    <p className="text-center font-mono text-[10px] text-gray-400">Cupo Limitado</p>
-                  </form>
-                )}
+                <div className="py-12 text-center space-y-6">
+                  <h4 className="text-2xl font-bold text-gray-800">¡Cupo Lleno!</h4>
+                  <p className="text-base text-gray-600">
+                    Agradecemos mucho tu interés. El cupo para este seminario se ha completado.<br/><br/>
+                    Te invitamos a estar pendiente de nuestros próximos eventos.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
