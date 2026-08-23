@@ -1,20 +1,18 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Registro Seminario Flotilla
 
-# Run and deploy your AI Studio app
+Landing page y formulario de registro de asistencia para el seminario técnico
+de Mobil/Alchisa: "Menos Fallas, Mayor Confiabilidad en tu Flota".
 
-This contains everything you need to run your app locally.
+Los registros se envían a una hoja de Google Sheets vía Google Apps Script
+(ver [appsscript/README.md](appsscript/README.md) para configurarlo).
 
-View your app in AI Studio: https://ai.studio/apps/26bbf99e-a675-44aa-aed0-011ce819fe6d
+## Correr en local
 
-## Run Locally
+**Requisitos:** Node.js
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
+1. Instalar dependencias:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Configurar `SCRIPT_URL` en [src/components/LandingPage.tsx](src/components/LandingPage.tsx)
+   con la URL de la aplicación web de Apps Script (ver [appsscript/README.md](appsscript/README.md)).
+3. Correr la app:
    `npm run dev`

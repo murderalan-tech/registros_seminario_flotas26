@@ -1,19 +1,20 @@
 import React, { useState } from 'react';
-import { Calendar, MapPin, Utensils, CheckCircle2, ExternalLink, Mail, Phone, Globe, Flame, Loader2, Sparkles } from 'lucide-react';
+import { Calendar, MapPin, Utensils, CheckCircle2, ExternalLink, Mail, Phone, Globe, Flame, Loader2, AlertCircle } from 'lucide-react';
 import logo from '../assets/logo.png';
-import map from '../assets/map.png';
 import parrillada from '../assets/parrillada.jpg';
 import hero from '../assets/hero.png';
 import mobilLogo from '../assets/mobil_logo.png';
 
-// Reemplaza esta URL con la URL de tu aplicación web de Google Apps Script
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwrBk42m5Pmavksg2TRHPVai3NiTkWZVavEFca10hK2lsHY5QsHNFoQ078ClVe6T59mRA/exec';
+// URL de la aplicación web de Google Apps Script para este evento.
+// Ver appsscript/README.md: despliega appsscript/Code.gs sobre la hoja de
+// cálculo del evento y pega aquí la URL de "Aplicación Web" que te entregue.
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBtc5qNyEuFauT4ZHBpXDvxP7n3KQlXpLj7xwU6mAmesLB2dWK0xVl78K_y641HCkA8Q/exec';
 
-interface LandingPageProps {
-  onNavigateToTracker: () => void;
-}
+const EVENT_ADDRESS = "D'Mariel, Blvd. Independencia 559, Col. Zaragoza, Cd. Juárez, Chih.";
+const MAPS_EMBED_SRC = "https://maps.google.com/maps?q=D%27Mariel%2C+Blvd.+Independencia+559%2C+Col.+Zaragoza%2C+Cd.+Ju%C3%A1rez%2C+Chih.&t=&z=16&ie=UTF8&iwloc=&output=embed";
+const MAPS_SEARCH_URL = "https://www.google.com/maps/search/?api=1&query=D%27Mariel%2C+Blvd.+Independencia+559%2C+Col.+Zaragoza%2C+Cd.+Ju%C3%A1rez%2C+Chih.";
 
-export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
+export default function LandingPage() {
   const [formData, setFormData] = useState({
     fullName: '',
     company: '',
@@ -38,7 +39,7 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
         },
         body: JSON.stringify(formData),
       });
-      
+
       setSuccess(true);
       setFormData({ fullName: '', company: '', email: '', phone: '', jobTitle: '' });
     } catch (err) {
@@ -74,10 +75,10 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
         {/* Hero Section */}
         <section className="relative min-h-[85vh] flex items-center overflow-hidden" id="seminario">
           <div className="absolute inset-0 z-0">
-            <img 
-              alt="Charla Técnica Mobil Industrial" 
-              className="w-full h-full object-cover brightness-[0.45]" 
-              src={hero} 
+            <img
+              alt="Charla Técnica Mobil Industrial"
+              className="w-full h-full object-cover brightness-[0.45]"
+              src={hero}
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"></div>
           </div>
@@ -113,7 +114,7 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
                 <Calendar className="w-10 h-10" />
                 <h3 className="font-display text-xl font-bold">Fecha</h3>
               </div>
-              <p className="text-lg text-on-surface font-bold">Jueves 6 de Agosto 2026</p>
+              <p className="text-lg text-on-surface font-bold">Jueves 24 de Septiembre 2026</p>
               <p className="text-on-surface-variant mt-1 text-sm">Horario: 18:30 hrs.</p>
             </div>
             {/* Info Card 2 */}
@@ -122,8 +123,8 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
                 <MapPin className="w-10 h-10" />
                 <h3 className="font-display text-xl font-bold">Lugar</h3>
               </div>
-              <p className="text-lg text-on-surface font-bold">Holz Art & Grill - PATIO HOLZ</p>
-              <p className="text-on-surface-variant mt-1 text-sm">Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.</p>
+              <p className="text-lg text-on-surface font-bold">D'Mariel</p>
+              <p className="text-on-surface-variant mt-1 text-sm">Blvd. Independencia 559, Col. Zaragoza, Cd. Juárez, Chih.</p>
             </div>
             {/* Info Card 3 */}
             <div className="bg-surface border border-outline-variant p-8 accent-border-red industrial-shadow rounded-lg text-left">
@@ -209,14 +210,101 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
             <div className="lg:col-span-5">
               <div className="bg-gray-50 border-2 border-primary p-8 industrial-shadow rounded-lg sticky top-28 text-gray-900">
                 <h3 className="text-2xl font-display font-bold text-primary mb-6">Asegura tu lugar</h3>
-                
-                <div className="py-12 text-center space-y-6">
-                  <h4 className="text-2xl font-bold text-gray-800">¡Cupo Lleno!</h4>
-                  <p className="text-base text-gray-600">
-                    Agradecemos mucho tu interés. El cupo para este seminario se ha completado.<br/><br/>
-                    Te invitamos a estar pendiente de nuestros próximos eventos.
-                  </p>
-                </div>
+
+                {success ? (
+                  <div className="py-12 text-center space-y-4">
+                    <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto" />
+                    <h4 className="text-2xl font-bold text-gray-800">¡Registro Confirmado!</h4>
+                    <p className="text-base text-gray-600">
+                      Te enviamos un correo con la confirmación y los detalles del evento. ¡Nos vemos el 24 de septiembre!
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-bold text-gray-700" htmlFor="fullName">Nombre completo *</label>
+                      <input
+                        id="fullName"
+                        required
+                        type="text"
+                        value={formData.fullName}
+                        onChange={e => setFormData({ ...formData, fullName: e.target.value })}
+                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all outline-none"
+                        placeholder="Tu nombre"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-bold text-gray-700" htmlFor="company">Empresa *</label>
+                      <input
+                        id="company"
+                        required
+                        type="text"
+                        value={formData.company}
+                        onChange={e => setFormData({ ...formData, company: e.target.value })}
+                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all outline-none"
+                        placeholder="Nombre de tu empresa"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-bold text-gray-700" htmlFor="jobTitle">Puesto</label>
+                      <input
+                        id="jobTitle"
+                        type="text"
+                        value={formData.jobTitle}
+                        onChange={e => setFormData({ ...formData, jobTitle: e.target.value })}
+                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all outline-none"
+                        placeholder="Tu puesto en la empresa"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-bold text-gray-700" htmlFor="email">Correo electrónico *</label>
+                      <input
+                        id="email"
+                        required
+                        type="email"
+                        value={formData.email}
+                        onChange={e => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all outline-none"
+                        placeholder="tucorreo@empresa.com"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-bold text-gray-700" htmlFor="phone">Teléfono *</label>
+                      <input
+                        id="phone"
+                        required
+                        type="tel"
+                        value={formData.phone}
+                        onChange={e => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all outline-none"
+                        placeholder="10 dígitos"
+                      />
+                    </div>
+
+                    {error && (
+                      <div className="p-3 bg-red-50 text-red-700 rounded-lg text-sm font-semibold flex items-start gap-2 border border-red-100">
+                        <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                        <span>{error}</span>
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full bg-primary text-black font-extrabold px-8 py-4 rounded industrial-shadow hover:bg-primary-container transition-all uppercase tracking-wider disabled:opacity-60 flex items-center justify-center gap-2"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                          Registrando...
+                        </>
+                      ) : (
+                        'Confirmar mi asistencia'
+                      )}
+                    </button>
+                    <p className="text-xs text-gray-500 text-center">Los campos marcados con * son obligatorios.</p>
+                  </form>
+                )}
               </div>
             </div>
           </div>
@@ -243,10 +331,10 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
               </div>
               <div className="flex-1 w-full max-w-lg aspect-square">
                 <div className="w-full h-full rounded-2xl overflow-hidden industrial-shadow border-4 border-primary">
-                  <img 
-                    className="w-full h-full object-cover" 
+                  <img
+                    className="w-full h-full object-cover"
                     alt="Parrillada Networking"
-                    src={parrillada} 
+                    src={parrillada}
                   />
                 </div>
               </div>
@@ -260,19 +348,19 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
             <div className="space-y-6">
               <h2 className="text-3xl font-display font-bold text-primary">Sede del Evento</h2>
               <div className="p-8 border border-gray-200 bg-gray-50 industrial-shadow accent-border rounded-lg">
-                <p className="font-display text-2xl font-bold mb-2 text-primary">Holz Art & Grill - PATIO HOLZ</p>
+                <p className="font-display text-2xl font-bold mb-2 text-primary">D'Mariel</p>
                 <p className="text-base flex items-start gap-2 text-gray-600 font-medium">
                   <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.
+                  {EVENT_ADDRESS}
                 </p>
                 <div className="mt-8 pt-8 border-t border-gray-200 flex justify-between items-center">
                   <div>
-                    <p className="font-mono text-[10px] text-gray-500">ESTACIONAMIENTO</p>
-                    <p className="font-bold text-sm">Privado & Gratuito</p>
+                    <p className="font-mono text-[10px] text-gray-500">CD. JUÁREZ, CHIH.</p>
+                    <p className="font-bold text-sm">Col. Zaragoza</p>
                   </div>
-                  <a 
-                    className="text-primary font-bold hover:underline flex items-center gap-1.5 text-sm" 
-                    href="https://share.google/jI41OWRb3ngeoxaU5"
+                  <a
+                    className="text-primary font-bold hover:underline flex items-center gap-1.5 text-sm"
+                    href={MAPS_SEARCH_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -284,12 +372,12 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
             </div>
             <div className="h-[450px] w-full rounded-xl overflow-hidden industrial-shadow border border-gray-200">
               <iframe
-                title="Mapa Sede Holz Art & Grill"
+                title="Mapa Sede D'Mariel"
                 className="w-full h-full border-0"
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=Holz+Art+%26+Grill+-+PATIO+HOLZ%2C+Av.+Glandorf+4101%2C+San+Felipe+I+Etapa%2C+31203+Chihuahua%2C+Chih.&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src={MAPS_EMBED_SRC}
               />
             </div>
           </div>
@@ -322,11 +410,11 @@ export default function LandingPage({ onNavigateToTracker }: LandingPageProps) {
       </footer>
 
       {/* Floating WhatsApp Button */}
-      <a 
-        href="https://wa.me/526142472089" 
-        target="_blank" 
-        rel="noopener noreferrer" 
-        className="fixed bottom-6 right-6 z-50 bg-[#25d366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center justify-center cursor-pointer" 
+      <a
+        href="https://wa.me/526142472089"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-50 bg-[#25d366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
         title="Contactar por WhatsApp"
       >
         <svg viewBox="0 0 24 24" className="w-7 h-7 fill-current">

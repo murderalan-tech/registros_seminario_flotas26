@@ -1,15 +1,15 @@
 /*
   Google Apps Script: Sistema de Registro y Envío de Correos Automáticos
   Seminario de Flotillas: "Menos Fallas, Mayor Confiabilidad en tu Flota"
-  
+
   Configurado para:
-  - Fecha del Evento: Jueves 6 de Agosto del 2026
-  - Lugar: Holz Art & Grill - PATIO HOLZ, Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.
-  - Google Maps: https://maps.app.goo.gl/34r13USyhz8F6RMk7
+  - Fecha del Evento: Jueves 24 de Septiembre del 2026
+  - Lugar: D'Mariel, Blvd. Independencia 559, Col. Zaragoza, Cd. Juárez, Chih.
+  - Google Maps: https://www.google.com/maps/search/?api=1&query=D%27Mariel%2C+Blvd.+Independencia+559%2C+Col.+Zaragoza%2C+Cd.+Ju%C3%A1rez%2C+Chih.
 */
 
-// Configuración de la fecha del evento: Jueves 6 de Agosto del 2026 (Mes 7 es Agosto en JavaScript)
-var FECHA_EVENTO = new Date(2026, 7, 6); 
+// Configuración de la fecha del evento: Jueves 24 de Septiembre del 2026 (Mes 8 es Septiembre en JavaScript)
+var FECHA_EVENTO = new Date(2026, 8, 24);
 
 // --- MANEJADOR DE REGISTROS (POST API) ---
 function doPost(e) {
@@ -175,16 +175,16 @@ function getConfirmationHtml(name) {
         <!-- Detalles del Evento -->
         <div style="background-color: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 5px solid #D8A146;">
           <h4 style="margin-top: 0; color: #000000; font-size: 16px; font-weight: bold; margin-bottom: 12px;">📍 Agenda del Evento:</h4>
-          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>📅 Fecha:</strong> Jueves 6 de Agosto 2026</p>
+          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>📅 Fecha:</strong> Jueves 24 de Septiembre 2026</p>
           <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>⏰ Recepción y Registro:</strong> 18:30 hrs.</p>
           <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>⚙️ Capacitación Técnica:</strong> Menos Fallas, Mayor Confiabilidad en tu Flota</p>
           <p style="margin: 6px 0; font-size: 14px; color: #D8A146; font-weight: bold;"><strong>🥩 After Event Especial:</strong> Clase Parrillera con "Parrillando con la Raza"</p>
-          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>🏫 Lugar:</strong> Holz Art & Grill - PATIO HOLZ (Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.)</p>
+          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>🏫 Lugar:</strong> D'Mariel (Blvd. Independencia 559, Col. Zaragoza, Cd. Juárez, Chih.)</p>
         </div>
         
         <!-- Botón de Acción -->
         <div style="text-align: center; margin: 25px 0;">
-          <a href="https://share.google/jI41OWRb3ngeoxaU5" target="_blank" style="background-color: #D8A146; color: #000000; padding: 14px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
+          <a href="https://www.google.com/maps/search/?api=1&query=D%27Mariel%2C+Blvd.+Independencia+559%2C+Col.+Zaragoza%2C+Cd.+Ju%C3%A1rez%2C+Chih." target="_blank" style="background-color: #D8A146; color: #000000; padding: 14px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
             🥩 CÓMO LLEGAR AL EVENTO (GOOGLE MAPS)
           </a>
         </div>
@@ -226,16 +226,16 @@ function getReminderHtmlTemplate(name, intro, bodyText) {
         <!-- Detalles del Evento -->
         <div style="background-color: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 5px solid #D8A146;">
           <h4 style="margin-top: 0; color: #000000; font-size: 16px; font-weight: bold; margin-bottom: 12px;">📍 Agenda de la Sesión:</h4>
-          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>📅 Fecha:</strong> Jueves 6 de Agosto 2026</p>
+          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>📅 Fecha:</strong> Jueves 24 de Septiembre 2026</p>
           <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>⏰ Recepción y Registro:</strong> 18:30 hrs.</p>
           <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>⚙️ Capacitación Técnica:</strong> Menos Fallas, Mayor Confiabilidad en tu Flota</p>
           <p style="margin: 6px 0; font-size: 14px; color: #D8A146; font-weight: bold;"><strong>🥩 After Event Especial:</strong> Clase Parrillera con \"Parrillando con la Raza\"</p>
-          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>🏫 Lugar:</strong> Holz Art & Grill - PATIO HOLZ (Av. Glandorf 4101, San Felipe I Etapa, 31203 Chihuahua, Chih.)</p>
+          <p style="margin: 6px 0; font-size: 14px; color: #333333;"><strong>🏫 Lugar:</strong> D'Mariel (Blvd. Independencia 559, Col. Zaragoza, Cd. Juárez, Chih.)</p>
         </div>
         
         <!-- Botón de Acción -->
         <div style="text-align: center; margin: 25px 0;">
-          <a href="https://share.google/jI41OWRb3ngeoxaU5" target="_blank" style="background-color: #D8A146; color: #000000; padding: 14px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
+          <a href="https://www.google.com/maps/search/?api=1&query=D%27Mariel%2C+Blvd.+Independencia+559%2C+Col.+Zaragoza%2C+Cd.+Ju%C3%A1rez%2C+Chih." target="_blank" style="background-color: #D8A146; color: #000000; padding: 14px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.15); text-transform: uppercase; letter-spacing: 0.5px; display: inline-block;">
             🥩 CÓMO LLEGAR AL EVENTO (GOOGLE MAPS)
           </a>
         </div>

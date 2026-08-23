@@ -2,8 +2,8 @@
 
 Esta carpeta contiene el archivo [Code.gs](file:///c:/Users/alan.olivares_alchis/.gemini/antigravity/scratch/Registro_seminario_flotilla/appsscript/Code.gs) con toda la lógica para registrar a los asistentes en Google Sheets y enviar los 3 correos automáticos:
 1. Confirmación de registro inmediato.
-2. Recordatorio previo el 3 de Agosto del 2026.
-3. Recordatorio del día del evento el 6 de Agosto del 2026.
+2. Recordatorio previo el 17 de septiembre del 2026 (1 semana antes).
+3. Recordatorio del día del evento el 24 de septiembre del 2026.
 
 Sigue estos pasos detallados para configurarlo en tu Google Sheet actual.
 
@@ -11,7 +11,7 @@ Sigue estos pasos detallados para configurarlo en tu Google Sheet actual.
 
 ### Paso 1: Configurar las Columnas de la Hoja de Cálculo
 Abre tu Google Sheet en el navegador:
-`https://docs.google.com/spreadsheets/d/1EgVdfMj4TvNhHqsE2hJr_YLnzd4GpMW4NnpMtg2bwXg/edit?usp=sharing`
+`https://docs.google.com/spreadsheets/d/1bleuKsm6KRaEbLQgl9gCL7hzpvGVDFsktI8DjJTPWKk/edit?usp=sharing`
 
 Asegúrate de que la primera fila (Cabecera) contenga exactamente las siguientes columnas en orden:
 * **Columna A (A1)**: `Timestamp`
@@ -54,8 +54,6 @@ Con esto, cada mañana a las 8:00 AM, el script revisará si falta 1 semana, 1 d
 ---
 
 ### Paso 4: Desplegar como Aplicación Web (Actualizar Web App)
-Si cambiaste el código de Apps Script, debes generar una nueva versión de despliegue para que se aplique la lógica del correo de confirmación:
-
 1. En la consola de Apps Script, haz clic en el botón azul **Implementar** (Deploy) > **Nueva implementación** (New deployment).
 2. Haz clic en el icono de engrane y selecciona **Aplicación Web** (Web App) si no está seleccionada.
 3. Configura las opciones:
@@ -63,15 +61,15 @@ Si cambiaste el código de Apps Script, debes generar una nueva versión de desp
    * **Ejecutar como**: `Yo (tu_cuenta@correo.com)`
    * **Quién tiene acceso**: `Cualquiera` (Anyone)
 4. Haz clic en **Implementar**.
-5. Copia la **URL de la aplicación web** generada.
-6. Si tu Landing Page ya está configurada con esa URL, no es necesario cambiarla en el código de React.
+5. Copia la **URL de la aplicación web** generada (termina en `/exec`).
+6. Pega esa URL en `src/components/LandingPage.tsx`, reemplazando el valor de la constante `SCRIPT_URL` (busca `PEGA_AQUI_LA_URL_DE_LA_APLICACION_WEB_DE_APPS_SCRIPT`).
 
 ---
 
 ### Cómo Probar de Forma Segura
 * **Probar confirmación inmediata**: Ve a la Landing Page en local, llena el formulario y regístrate. Deberías ver la fila creada en Google Sheets y recibir en tu bandeja de entrada el correo titulado `¡Registro Confirmado! - Seminario de Flotillas Mobil Delvac™`.
-* **Probar recordatorios programados manualmente**: 
-  1. En `Code.gs` en Apps Script, puedes descomentar la línea temporal `var isAugust3 = true;` (alrededor de la línea 75).
-  2. Haz clic en **Ejecutar** (Run) seleccionando la función `sendDailyReminders`.
-  3. Esto enviará inmediatamente el correo del 3 de agosto a todas las direcciones de la hoja que no digan "Sent" en la columna H. 
-  4. Recuerda volver a comentar o borrar esa línea de prueba y guardar para que no se ejecute fuera de tiempo.
+* **Probar recordatorios manualmente**:
+  1. En la consola de Apps Script, selecciona la función `enviarRecordatoriosDiarios` en el menú desplegable de funciones (junto al botón Ejecutar).
+  2. Cambia temporalmente el valor de `FECHA_EVENTO` en `Code.gs` para que la fecha de hoy coincida con "1 semana antes", "1 día antes" o el propio día del evento, guarda, y presiona **Ejecutar**.
+  3. Esto enviará de inmediato el correo correspondiente a todas las filas del Google Sheet que no tengan `"Sent"` en la columna de ese recordatorio.
+  4. Recuerda regresar `FECHA_EVENTO` a `new Date(2026, 8, 24)` (24 de septiembre) y guardar, para que los recordatorios reales se disparen en las fechas correctas.

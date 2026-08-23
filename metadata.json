@@ -1,6 +1,6 @@
 {
-  "name": "GeoVisit Tracker",
-  "description": "App para registrar visitas con coordenadas geográficas, datos del cliente y fotos.",
-  "requestFramePermissions": ["geolocation", "camera"],
+  "name": "Seminario Flotilla - Registro",
+  "description": "Landing page y registro de asistencia para el seminario técnico de Mobil: \"Menos Fallas, Mayor Confiabilidad en tu Flota\".",
+  "requestFramePermissions": [],
   "majorCapabilities": []
 }
